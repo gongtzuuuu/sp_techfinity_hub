@@ -1,6 +1,8 @@
-import { type FormEvent } from 'react';
+import { useContext, type FormEvent } from 'react';
 import { SearchIcon } from 'lucide-react';
 import type { SearchBarFields } from '../types/searchBar';
+import { ThemeContext } from '../context/ThemeContext';
+import { searchBarStyles } from '../styles/searchBar';
 
 type SearchBarProps = {
   searchBar: SearchBarFields;
@@ -17,6 +19,8 @@ export const SearchBar = ({
 }: SearchBarProps) => {
   const { city, country } = searchBar;
 
+  const { theme } = useContext(ThemeContext);
+
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     onSearch(city, country);
@@ -25,10 +29,7 @@ export const SearchBar = ({
   return (
     <form onSubmit={handleSubmit} className="w-full flex items-stretch gap-3">
       <div className="flex-1 rounded-2xl px-5 py-2.5 shadow-lg bg-white/20">
-        <label
-          htmlFor="city"
-          className="block text-xs font-medium text-muted-foreground"
-        >
+        <label htmlFor="city" className={searchBarStyles.label({ theme })}>
           City
         </label>
         <input
@@ -38,14 +39,11 @@ export const SearchBar = ({
           onChange={(event) => onCitySearchChange(event.target.value)}
           placeholder="Search a city"
           autoComplete="off"
-          className="w-full bg-transparent outline-none placeholder:text-muted-foreground/70"
+          className={searchBarStyles.input({ theme })}
         />
       </div>
       <div className="flex-1 rounded-2xl px-5 py-2.5 shadow-lg bg-white/20">
-        <label
-          htmlFor="country"
-          className="block text-xs font-medium text-muted-foreground"
-        >
+        <label htmlFor="country" className={searchBarStyles.label({ theme })}>
           Country
         </label>
         <input
@@ -55,13 +53,13 @@ export const SearchBar = ({
           onChange={(event) => onCountrySearchChange(event.target.value)}
           placeholder="Search a country"
           autoComplete="off"
-          className="w-full bg-transparent outline-none placeholder:text-muted-foreground/70"
+          className={searchBarStyles.input({ theme })}
         />
       </div>
       <button
         type="submit"
         aria-label="Search weather"
-        className="flex w-16 shrink-0 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-lg transition-transform hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        className={searchBarStyles.button({ theme })}
       >
         <SearchIcon className="size-6" aria-hidden="true" />
       </button>

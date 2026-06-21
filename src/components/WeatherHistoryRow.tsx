@@ -1,5 +1,9 @@
 import { SearchIcon, TrashIcon } from 'lucide-react';
 import { getWeatherTime } from '../lib/weatherInfo';
+import { weatherStyles } from '../styles/weather';
+import { useContext } from 'react';
+import { ThemeContext } from '../context/ThemeContext';
+import { twMerge } from 'tailwind-merge';
 
 type WeatherHistoryRowProps = {
   location: string;
@@ -14,26 +18,30 @@ export const WeatherHistoryRow = ({
   onSearch,
   onDelete,
 }: WeatherHistoryRowProps) => {
+  const { theme } = useContext(ThemeContext);
+
   const formattedTime = getWeatherTime(timestamp);
 
   return (
-    <li className="flex justify-between items-center border border-gray-200 rounded-2xl p-4 gap-2">
+    <li className={weatherStyles.rowBackground({ theme })}>
       <div className="w-full flex flex-col lg:flex-row justify-between gap-2">
-        <p>{location}</p>
-        <p className="text-sm lg:text-base">{formattedTime}</p>
+        <p className={weatherStyles.title({ theme })}>{location}</p>
+        <p className={twMerge(weatherStyles.timestamp({ theme }))}>
+          {formattedTime}
+        </p>
       </div>
       <span className="flex no-wrap gap-2">
         <button
-          className="flex size-[34px] items-center justify-center border border-gray-200 rounded-full"
+          className={twMerge(weatherStyles.button({ theme }))}
           onClick={onSearch}
         >
-          <SearchIcon className="size-4" aria-hidden="true" />
+          <SearchIcon className="size-4" aria-hidden="true" strokeWidth={2} />
         </button>
         <button
-          className="flex size-[34px] items-center justify-center border border-gray-200 rounded-full"
+          className={twMerge(weatherStyles.button({ theme }))}
           onClick={onDelete}
         >
-          <TrashIcon className="size-4" aria-hidden="true" />
+          <TrashIcon className="size-4" aria-hidden="true" strokeWidth={2} />
         </button>
       </span>
     </li>
