@@ -1,8 +1,7 @@
-import { useCallback, useContext } from 'react';
+import { useContext } from 'react';
 import { ThemeContext } from '../context/ThemeContext';
 import { useHistory } from '../hooks/useHistory';
 import { useWeather } from '../hooks/useWeather';
-import type { SearchRecord } from '../types/weather';
 import { SearchBar } from './SearchBar';
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { WeatherInfo } from './WeatherInfo';
@@ -20,33 +19,25 @@ export const WeatherApp = () => {
     data,
     loading,
     error,
-    fetchWeather,
-    handleSearch,
+    onSearchWeather,
   } = useWeather({ addRecord });
-
-  const handleHistorySearch = useCallback(
-    async (record: SearchRecord) => {
-      await fetchWeather(record.city, record.country);
-    },
-    [fetchWeather],
-  );
 
   return (
     <main className="w-full">
-      <div className="mx-auto flex min-h-dvh max-w-[700px] flex-col px-4 py-6 gap-6 lg:px-0">
+      <div className="mx-auto flex max-h-dvh max-w-[700px] flex-col px-4 py-6 gap-6 lg:px-0 overflow-y-auto scrollbar-hide">
         <div className="flex item justify-between gap-3">
           <SearchBar
             searchBar={searchBar}
             onCitySearchChange={onCitySearchChange}
             onCountrySearchChange={onCountrySearchChange}
-            onSearch={handleSearch}
+            onSearch={onSearchWeather}
           />
           <ThemeSwitcher />
         </div>
         <WeatherInfo data={data} loading={loading} error={error} />
         <WeatherHistory
           history={history}
-          onHistorySearch={handleHistorySearch}
+          onHistorySearch={onSearchWeather}
           onHistoryDelete={deleteRecord}
         />
       </div>

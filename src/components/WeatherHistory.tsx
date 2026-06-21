@@ -8,7 +8,7 @@ import { twMerge } from 'tailwind-merge';
 
 type WeatherHistoryProps = {
   history: SearchRecord[];
-  onHistorySearch: (record: SearchRecord) => Promise<void>;
+  onHistorySearch: (city: string, country: string) => Promise<void>;
   onHistoryDelete: (id: string) => void;
 };
 
@@ -37,7 +37,7 @@ export const WeatherHistory = ({
               key={record.id}
               location={getWeatherLocation(record.city, record.country)}
               timestamp={record.timestamp}
-              onSearch={() => onHistorySearch(record)}
+              onSearch={() => onHistorySearch(record.city, record.country)}
               onDelete={() => onHistoryDelete(record.id)}
             />
           ))}

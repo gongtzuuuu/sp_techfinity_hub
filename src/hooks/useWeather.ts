@@ -20,7 +20,8 @@ type UseWeather = WeatherState & {
   onCitySearchChange: (value: SearchBarFields['city']) => void;
   onCountrySearchChange: (value: SearchBarFields['country']) => void;
   fetchWeather: (city: string, country: string) => Promise<WeatherData | null>;
-  handleSearch: (searchCity: string, searchCountry: string) => Promise<void>;
+  onSearchWeather: (searchCity: string, searchCountry: string) => Promise<void>;
+  resetSearchBar: () => void;
 };
 
 export const useWeather = ({ addRecord }: UseWeatherProps): UseWeather => {
@@ -35,6 +36,10 @@ export const useWeather = ({ addRecord }: UseWeatherProps): UseWeather => {
 
   const onCountrySearchChange = (value: SearchBarFields['country']) => {
     setSearchBar((prev) => ({ ...prev, country: value }));
+  };
+
+  const resetSearchBar = () => {
+    setSearchBar({ city: '', country: '' });
   };
 
   const [currentWeather, setCurrentWeather] = useState<WeatherState>({
@@ -96,7 +101,7 @@ export const useWeather = ({ addRecord }: UseWeatherProps): UseWeather => {
     [],
   );
 
-  const handleSearch = useCallback(
+  const onSearchWeather = useCallback(
     async (searchCity: string, searchCountry: string) => {
       const result = await fetchWeather(searchCity, searchCountry);
       if (result) {
@@ -108,6 +113,7 @@ export const useWeather = ({ addRecord }: UseWeatherProps): UseWeather => {
         };
         addRecord(record);
       }
+      resetSearchBar();
     },
     [fetchWeather, addRecord],
   );
@@ -118,6 +124,7 @@ export const useWeather = ({ addRecord }: UseWeatherProps): UseWeather => {
     onCitySearchChange,
     onCountrySearchChange,
     fetchWeather,
-    handleSearch,
+    onSearchWeather,
+    resetSearchBar,
   };
 };
